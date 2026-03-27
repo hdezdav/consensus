@@ -44,14 +44,14 @@ class Block:
         self.data = data
         self.previous_hash = previous_hash
         self.timestamp = datetime.now(timezone.utc).isoformat()
-        self.nonce = random.randint(0, 999_999)  # Simulado (PoW real omitido)
+        self.validator_id = f"validator-{random.randint(1, 999_999)}"
         self.hash = self._calculate_hash()
 
     def _calculate_hash(self) -> str:
         """SHA-256 del contenido del bloque."""
         raw = (
             f"{self.index}{self.block_type}{json.dumps(self.data, sort_keys=True)}"
-            f"{self.previous_hash}{self.timestamp}{self.nonce}"
+            f"{self.previous_hash}{self.timestamp}{self.validator_id}"
         )
         return "0x" + hashlib.sha256(raw.encode()).hexdigest()
 
@@ -62,7 +62,7 @@ class Block:
             "data": self.data,
             "previous_hash": self.previous_hash,
             "timestamp": self.timestamp,
-            "nonce": self.nonce,
+            "validator_id": self.validator_id,
             "hash": self.hash,
         }
 
@@ -103,11 +103,11 @@ class Blockchain:
             if current.previous_hash != previous.hash:
                 return False, f"Bloque {i}: el hash previo no coincide."
 
-            # Rehash con mismos campos (excepto timestamp/nonce que son fijos en el bloque)
+            # Rehash con mismos campos (excepto timestamp/validator_id que son fijos en el bloque)
             raw = (
                 f"{current.index}{current.block_type}"
                 f"{json.dumps(current.data, sort_keys=True)}"
-                f"{current.previous_hash}{current.timestamp}{current.nonce}"
+                f"{current.previous_hash}{current.timestamp}{current.validator_id}"
             )
             expected_hash = "0x" + hashlib.sha256(raw.encode()).hexdigest()
             if current.hash != expected_hash:

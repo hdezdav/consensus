@@ -621,8 +621,8 @@ function createBlockCard(block) {
       <span class="field-value">${formatDate(block.timestamp)}</span>
     </div>
     <div class="block-field">
-      <span class="field-label">Nonce</span>
-      <span class="field-value mono">${block.nonce}</span>
+      <span class="field-label">ID Validador</span>
+      <span class="field-value mono">${escapeHtml(block.validator_id || '')}</span>
     </div>
   `;
 
