@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CUCA — Sistema de consenso descentralizado para apuestas. Algoritmo CUCA: todos los participantes deben reportar el mismo resultado para liberar los fondos." />
+  <title>CUCA — Algoritmo de Consenso CUCA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       USER SELECT BAR (sesión persistente)
+  ════════════════════════════════════════ -->
+  <div class="user-bar" role="banner" aria-label="Barra de seleccion de usuario activo">
+    <div class="user-bar-inner">
+      <span class="user-bar-label">Sesion activa:</span>
+      <div class="user-switcher" id="user-switcher" role="group" aria-label="Selecciona tu usuario para interactuar con el sistema">
+        <!-- Generado por JS -->
+      </div>
+      <div class="user-bar-active" id="user-bar-status" aria-live="polite">
+        <span id="active-user-name">Selecciona un usuario</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════ -->
+  <nav class="navbar" role="navigation" aria-label="Navegacion principal">
+    <div class="nav-inner">
+      <div class="nav-brand" aria-label="ConsensusChain">
+        <div class="brand-icon" aria-hidden="true"></div>
+        <span class="brand-name">Consensus Chain</span>
+        <span class="brand-badge">CUCA Protocol v1.0</span>
+      </div>
+      <div class="nav-stats" role="status" aria-label="Estadisticas globales">
+        <div class="stat-pill" aria-label="Total bloques en la cadena">
+          <span class="stat-label">Bloques</span>
+          <span class="stat-value" id="nav-blocks">—</span>
+        </div>
+        <div class="stat-pill" aria-label="Apuestas pendientes de consenso">
+          <span class="stat-label">Pendientes</span>
+          <span class="stat-value" id="nav-pending">—</span>
+        </div>
+        <div class="stat-pill" aria-label="Fondos bloqueados en el sistema">
+          <span class="stat-label">Bloqueados</span>
+          <span class="stat-value" id="nav-locked">—</span>
+        </div>
+        <div class="stat-pill integrity-pill" id="integrity-pill" aria-label="Integridad de la blockchain">
+          <span class="stat-label">Integridad</span>
+          <span class="stat-value" id="nav-integrity">—</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       MAIN
+  ════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- HERO -->
+    <header class="hero" role="banner">
+      <div class="hero-content">
+        <div class="hero-tag" aria-label="Tipo de algoritmo">Algoritmo de Consenso — Clase: Fundamentos de Blockchain</div>
+        <h1 class="hero-title">Sistema de Apuestas<br /><span class="gradient-text">Descentralizado</span></h1>
+        <p class="hero-desc">
+          Protocolo <strong>CUCA (Constant Unanimous Consensus Algorithm)</strong>:
+          el 100% de los participantes debe reportar el mismo resultado
+          para que los fondos sean liberados. Un solo voto diferente bloquea todo.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btn-create-bet" aria-label="Crear nueva apuesta" disabled>
+            <span class="btn-icon" aria-hidden="true"></span>
+            Nueva Apuesta
+          </button>
+          <button class="btn btn-ghost" id="btn-validate-chain" aria-label="Validar integridad de la blockchain">
+            Validar Blockchain
+          </button>
+        </div>
+        <div class="hero-hint" id="hero-hint" aria-live="polite">
+          Selecciona un usuario en la barra superior para comenzar.
+        </div>
+      </div>
+
+        <div class="hero-visual diagram-card-wrapper" role="img" aria-label="Flujo del algoritmo CUCA: fondos bloqueados → todos votan → decisión de consenso, disputa o reinicio">
+        <div class="diagram-card-glow"></div>
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div class="diagram-icon-box">
+              <span class="material-symbols-outlined">account_tree</span>
+            </div>
+            <div class="diagram-header-right">
+              <p class="diagram-header-label">Estado de Flujo</p>
+              <p class="diagram-header-id">ID: #B92-X44</p>
+            </div>
+          </div>
+          <div class="diagram-flow">
+            <div class="diagram-nodes">
+              <!-- Node 1 -->
+              <div class="diagram-node node-locked">
+                <span class="material-symbols-outlined" style="font-size: 16px;">lock</span>
+                <span>Fondos Bloqueados</span>
+              </div>
+              <!-- Arrow 1 -->
+              <div class="flow-arrow">
+                <div class="line"></div>
+                <span class="material-symbols-outlined">expand_more</span>
+              </div>
+              <!-- Node 2 -->
+              <div class="diagram-node node-votes">
+                <span class="material-symbols-outlined" style="font-size: 16px;">how_to_vote</span>
+                <span>Votos Recibidos</span>
+              </div>
+              <!-- Branch -->
+              <div class="flow-split">
+                <div class="trunk"></div>
+                <div class="arms">
+                  <div class="arm-left-line"></div>
+                  <div class="arm-right-line"></div>
+                  <span class="material-symbols-outlined arm-arrow-left">expand_more</span>
+                  <span class="material-symbols-outlined arm-arrow-right">expand_more</span>
+                </div>
+              </div>
+              <!-- Final Nodes -->
+              <div class="diagram-branch">
+                <div class="diagram-node node-released" style="padding: 10px 16px;">
+                  <span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+                  <div class="node-text-group">
+                    <span class="node-title">Fondos Liberados</span>
+                    <span class="node-subtitle">100% Consenso</span>
+                  </div>
+                </div>
+                <div class="diagram-node node-blocked" style="padding: 10px 16px;">
+                  <span class="material-symbols-outlined" style="font-size: 14px;">error</span>
+                  <div class="node-text-group">
+                    <span class="node-title">Fondos Bloqueados</span>
+                    <span class="node-subtitle">Discrepancia</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STEPS -->
+    <section class="algo-section" aria-labelledby="algo-title">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="algo-title" class="section-title">Como Funciona el Algoritmo CUCA</h2>
+          <p class="section-desc">Implementado en Python con O(n) de complejidad.</p>
+        </div>
+        <div class="steps-grid" role="list">
+          <article class="step-card" role="listitem" aria-labelledby="step1-h">
+            <div class="step-number" aria-hidden="true">01</div>
+            <h3 id="step1-h" class="step-title">Fondos Bloqueados</h3>
+            <p class="step-desc">Al crear la apuesta, el pool queda congelado en el contrato. Nadie puede tocarlo unilateralmente.</p>
+            <code class="step-code" aria-label="Codigo del paso 1">bet.status = "PENDING"</code>
+          </article>
+          <article class="step-card" role="listitem" aria-labelledby="step2-h">
+            <div class="step-number" aria-hidden="true">02</div>
+            <h3 id="step2-h" class="step-title">Reporte Independiente</h3>
+            <p class="step-desc">Cada participante reporta el marcador que observo. Los votos son inmutables una vez emitidos.</p>
+            <code class="step-code" aria-label="Codigo del paso 2">votes[participant] = score</code>
+          </article>
+          <article class="step-card" role="listitem" aria-labelledby="step3-h">
+            <div class="step-number" aria-hidden="true">03</div>
+            <h3 id="step3-h" class="step-title">Verificacion O(n)</h3>
+            <p class="step-desc">El algoritmo compara cada voto contra la referencia. Una sola diferencia activa la disputa.</p>
+            <code class="step-code" aria-label="Codigo del paso 3">if vote != reference: DISPUTE</code>
+          </article>
+          <article class="step-card" role="listitem" aria-labelledby="step4-h">
+            <div class="step-number" aria-hidden="true">04</div>
+            <h3 id="step4-h" class="step-title">Liberacion o Bloqueo</h3>
+            <p class="step-desc">Unanimidad → fondos liberados automaticamente. Discrepancia → fondos bloqueados sin limite de tiempo.</p>
+            <code class="step-code" aria-label="Codigo del paso 4">if unanimous: RELEASE</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BETS -->
+    <section class="bets-section" aria-labelledby="bets-title">
+      <div class="section-inner">
+        <div class="section-header">
+          <div>
+            <h2 id="bets-title" class="section-title">Apuestas Activas</h2>
+          </div>
+          <span class="section-count" id="bets-count" aria-label="Total de apuestas">Cargando...</span>
+        </div>
+        <div id="bets-container" class="bets-grid" role="list" aria-label="Lista de apuestas">
+          <div class="loading-state" id="bets-loading" aria-label="Cargando apuestas">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Conectando con el nodo...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCKCHAIN -->
+    <section class="chain-section" aria-labelledby="chain-title" id="blockchain-section">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2 id="chain-title" class="section-title">Cadena de Bloques</h2>
+          <button class="btn btn-ghost btn-sm" id="btn-refresh-chain" aria-label="Actualizar vista de la cadena de bloques">
+            Actualizar
+          </button>
+        </div>
+        <div id="blockchain-container" class="blockchain-list" role="list" aria-label="Bloques de la cadena">
+          <div class="loading-state" aria-label="Cargando blockchain">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Cargando cadena de bloques...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════
+       MODAL: Crear Apuesta
+  ════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-create" role="dialog" aria-modal="true"
+       aria-labelledby="modal-create-title" aria-hidden="true">
+    <div class="modal" role="document">
+      <div class="modal-header">
+        <h2 id="modal-create-title" class="modal-title">Crear Nueva Apuesta</h2>
+        <button class="modal-close" id="btn-close-create" aria-label="Cerrar dialogo">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="form-create-bet" novalidate aria-label="Formulario de nueva apuesta">
+
+          <div class="form-group">
+            <label class="form-label" for="bet-name">Nombre del Evento</label>
+            <input class="form-input" type="text" id="bet-name"
+              placeholder="Ej: Final Mundial 2026 — Francia vs Brasil"
+              required aria-required="true" aria-describedby="bet-name-hint" />
+            <span class="form-hint" id="bet-name-hint">Describe el evento de forma clara.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="team-a">Equipo A (Local)</label>
+              <input class="form-input" type="text" id="team-a"
+                placeholder="Ej: Francia" required aria-required="true" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="team-b">Equipo B (Visitante)</label>
+              <input class="form-input" type="text" id="team-b"
+                placeholder="Ej: Brasil" required aria-required="true" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bet-pool">Fondo Total (USD)</label>
+            <input class="form-input" type="number" id="bet-pool"
+              placeholder="Ej: 1000" min="1" required aria-required="true"
+              aria-describedby="pool-hint" />
+            <span class="form-hint" id="pool-hint">Monto bloqueado hasta alcanzar consenso.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="participants-select">Participantes</label>
+            <p class="form-hint" style="margin-bottom:10px" id="participants-hint">
+              Selecciona minimo 2 usuarios. Tu usuario (<strong id="creator-name-hint">—</strong>) se agrega automaticamente.
+            </p>
+            <div class="participants-picker" id="participants-picker"
+                 role="group" aria-label="Seleccionar participantes" aria-describedby="participants-hint">
+              <!-- Generado por JS -->
+            </div>
+          </div>
+
+          <div id="form-error" class="form-error" role="alert" aria-live="assertive" hidden></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btn-cancel-create" aria-label="Cancelar">Cancelar</button>
+        <button class="btn btn-primary" id="btn-submit-create" aria-label="Crear apuesta y bloquear fondos">
+          Crear y Bloquear Fondos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       MODAL: Detalle de Apuesta
+  ════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-detail" role="dialog" aria-modal="true"
+       aria-labelledby="modal-detail-title" aria-hidden="true">
+    <div class="modal modal-large" role="document">
+      <div class="modal-header">
+        <h2 id="modal-detail-title" class="modal-title">Detalle de Apuesta</h2>
+        <button class="modal-close" id="btn-close-detail" aria-label="Cerrar detalle">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="detail-content" aria-live="polite">
+        <!-- Generado por JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       MODAL: Validacion Blockchain
+  ════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-integrity" role="dialog" aria-modal="true"
+       aria-labelledby="modal-integrity-title" aria-hidden="true">
+    <div class="modal" role="document">
+      <div class="modal-header">
+        <h2 id="modal-integrity-title" class="modal-title">Validacion de Blockchain</h2>
+        <button class="modal-close" id="btn-close-integrity" aria-label="Cerrar validacion">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="integrity-content" aria-live="polite">
+        <!-- Generado por JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" role="region" aria-label="Notificaciones" aria-live="polite">
+    <div class="toast" id="toast" aria-hidden="true">
+      <div class="toast-icon" aria-hidden="true"></div>
+      <span class="toast-message" id="toast-message"></span>
+    </div>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy">ConsensusChain &mdash; Proyecto academico: Fundamentos de Blockchain</p>
+      <p class="footer-algo">
+        Backend: Python 3 + Flask &nbsp;|&nbsp;
+        Algoritmo: CUCA — Constant Unanimous Consensus Algorithm &nbsp;|&nbsp;
+        Complejidad: O(n)
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
